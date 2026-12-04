@@ -27,9 +27,9 @@ This skill modifies no other file.
    - `date +%Y-%m-%dT%H:%M%z`: current time.
 
 2. **Verify state.** Confirm that this stage's results hold right now.
-   - Checks run in this session after the last relevant change can be cited directly, with the command and its result.
+   - Checks run in this session after the last relevant change can be cited directly as [verified].
    - For anything not yet verified, run only fast, local, free checks, such as the relevant unit tests.
-   - Do not run commands that cost money, take long, or have external effects, such as paid APIs, deployments, or sending messages. Mark the corresponding claims [unverified] and write down the command that would verify them, for the next session.
+   - Do not run commands that cost money, take long, or have external effects, such as paid APIs, deployments, or sending messages; leave those claims [unverified].
 
 3. **Process the previous handoff.** If `docs/handoff/CURRENT.md` exists, read it first. Every constraint, pitfall, open question, and unfinished step in it must go somewhere:
    - Still valid: carry it into the new handoff. Copy constraints and user requirements verbatim.
@@ -38,15 +38,9 @@ This skill modifies no other file.
 
    The next session will not read the old handoff. Anything not carried forward no longer exists for it.
 
-   Skip this step if `CURRENT.md` does not exist.
-
 4. **Overwrite `CURRENT.md`.** Follow the template and writing rules below.
 
-5. **Self-check.**
-   - At most 150 lines. If it is longer, some content belongs in a design document; keep only the conclusion and a link here.
-   - Every item in section 2 is marked [verified] or [unverified], and every [verified] item has its command and result.
-   - The first step in section 6 names the file and the command, so the next session can start without asking questions.
-   - `branch`, `base_commit`, and `worktree` in the frontmatter match the live facts from step 1.
+5. **Self-check.** Confirm that `CURRENT.md` is at most 150 lines (if longer, some content belongs in a design document; keep only the conclusion and a link here), its frontmatter matches step 1, and sections 2 and 6 satisfy every requirement in the template.
 
 6. **Report, then stop.** Tell the user:
    - The path and line count of the new handoff.
@@ -78,21 +72,21 @@ What the whole task is meant to achieve and what counts as done. 1 to 3 lines. I
 
 ## 2. Current state
 What is true right now. Mark each item [verified] (with the command and its result) or [unverified] (with the command that would verify it).
-For half-finished work, state which file and line it stopped at and what is still missing.
+For half-finished work (the focus when status is in-progress), state what was being changed, the file and line where it stopped, what is still missing, and the next action.
 
 ## 3. Done this stage
 At most 5 items. Each points to a commit hash or file; do not retell the process.
 
 ## 4. Decisions and rationale
-Only decisions that constrain later work: what was chosen, what was rejected, and why.
+Only decisions that constrain later work: what was chosen, the rejected alternatives, and why, or the next session will propose a rejected option again.
 If a design document covers it, keep a one-line conclusion and a link.
 
 ## 5. Pitfalls and constraints
 Approaches that were tried and failed, and why they failed. Things that must not be touched.
-Quote the user's explicit requirements verbatim; do not paraphrase.
+Quote the user's explicit requirements and constraints verbatim.
 
 ## 6. Next stage
-Ordered steps. The first step names the file to change, the line to start from, and the command to run.
+Ordered steps. The first step names the file to change, the line to start from, and the command to run, so the next session can start without asking questions.
 End with the completion criteria.
 
 ## 7. Open questions for the user
@@ -102,13 +96,10 @@ Only questions the user must answer. If there are none, write "None".
 At most 5 files or documents (path:line), plus the commands that confirm the current state.
 ```
 
-When `status` is `in-progress`, focus on the half-finished part of section 2: what was being changed, how far it got, and what the next action is.
-
 ## Writing rules
 
-1. The reader is an agent that has not seen this conversation but can access the repository. It cannot resolve shorthand or references like "the approach from earlier"; spell everything out.
+1. Spell everything out. Without this conversation, the reader cannot resolve shorthand or references like "the approach from earlier".
 2. Point, don't copy. Do not paste code, diffs, or long output; use `path:line` and commit hashes.
-3. Keep exact things exact: commands, paths, error messages, numbers, and the user's constraints.
-4. Give every decision its rationale and the rejected alternatives, or the next session will propose the rejected option again.
-5. Write only what affects the next stage. No conversation history, no commentary, nothing that can be read directly from the code.
-6. Write in the language the user uses in the conversation. Keep the section numbers, because the pickup skill refers to sections by number.
+3. Keep exact things exact: commands, paths, error messages, and numbers.
+4. Write only what affects the next stage. No conversation history, no commentary, nothing that can be read directly from the code.
+5. Write in the language the user uses in the conversation. Keep the section numbers, because the pickup skill refers to sections by number.
