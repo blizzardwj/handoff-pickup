@@ -111,7 +111,7 @@ For other agents, use the skills directory described in their documentation.
 
 At the end of a stage, invoke the handoff skill, optionally with what the next stage should be (in Claude Code: `/handoff next: add retry logic to the uploader`). Review the file, edit it if needed, and commit it yourself; the skill never commits.
 
-In a new session, invoke the pickup skill (`/pickup`). It reports the goal, the current state (including anything that changed since the handoff), and its planned first step, then waits for you.
+In a new session, invoke the pickup skill (`/pickup`). It reports the goal, the current state (including anything that changed since the handoff), and its planned first step, then waits for you. Once you confirm, it adds a `picked_up` time to the handoff's frontmatter, so a later pickup can warn you that the handoff has already been used. The next handoff overwrites the file and clears the mark; other clones see it only once you commit and push it.
 
 To hand one subtask to a worker while keeping the current session in charge, invoke the dispatch skill (`/dispatch`). It writes `docs/dispatch/task-NNN.md` and gives you the instruction for the worker: `Read docs/dispatch/task-NNN.md and do what it says.` When the worker finishes and writes `docs/dispatch/task-NNN.result.md`, invoke dispatch again to check the changes and acceptance criteria.
 
@@ -119,13 +119,13 @@ To hand one subtask to a worker while keeping the current session in charge, inv
 
 One file per repository, `docs/handoff/CURRENT.md`, overwritten each stage. History lives in git: `git log -p docs/handoff/CURRENT.md`.
 
-Frontmatter: `date`, `status` (`stage-complete` | `in-progress`), `branch`, `base_commit`, `worktree` (`clean` | `dirty`).
+Frontmatter: `date`, `status` (`stage-complete` | `in-progress`), `branch`, `base_commit`, `worktree` (`clean` | `dirty`), and `picked_up` (time, added by pickup).
 
 Sections: 1 Goal · 2 Current state · 3 Done this stage · 4 Decisions and rationale · 5 Pitfalls and constraints · 6 Next stage · 7 Open questions for the user · 8 Read first.
 
 ## 中文说明
 
-三个配套的 Agent Skills：阶段结束时用 handoff 写一份经过核实的交接记录（`docs/handoff/CURRENT.md`），新会话开始时用 pickup 读取、与仓库对账、复述后等你确认再动手；当前会话保持主导时用 dispatch 把单个子任务写进 `docs/dispatch/task-NNN.md` 交给其他 worker（IDE、CLI 或 subagent），完成后读取 `task-NNN.result.md` 核对改动与验收结果。文档按用户在对话中使用的语言书写，中文对话会得到中文交接与任务单。安装方法见上文 Install。
+三个配套的 Agent Skills：阶段结束时用 handoff 写一份经过核实的交接记录（`docs/handoff/CURRENT.md`），新会话开始时用 pickup 读取、与仓库对账、复述后等你确认再动手，并在确认后写入 `picked_up` 时间，标记这份交接已被接手，下次 handoff 覆盖文件时标记随之清除；当前会话保持主导时用 dispatch 把单个子任务写进 `docs/dispatch/task-NNN.md` 交给其他 worker（IDE、CLI 或 subagent），完成后读取 `task-NNN.result.md` 核对改动与验收结果。文档按用户在对话中使用的语言书写，中文对话会得到中文交接与任务单。安装方法见上文 Install。
 
 ## License
 

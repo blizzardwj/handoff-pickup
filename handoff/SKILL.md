@@ -31,7 +31,7 @@ This skill modifies no other file.
    - For anything not yet verified, run only fast, local, free checks, such as the relevant unit tests.
    - Do not run commands that cost money, take long, or have external effects, such as paid APIs, deployments, or sending messages; leave those claims [unverified].
 
-3. **Process the previous handoff.** If `docs/handoff/CURRENT.md` exists, read it first. Every constraint, pitfall, open question, and unfinished step in it must go somewhere:
+3. **Process the previous handoff.** If `docs/handoff/CURRENT.md` exists, read it first, and run `git diff HEAD -- docs/handoff/CURRENT.md` to see its uncommitted changes before you overwrite it. Every constraint, pitfall, open question, and unfinished step in it must go somewhere:
    - Still valid: carry it into the new handoff. Copy constraints and user requirements verbatim.
    - Now long-term knowledge (project conventions, settled design): still carry it forward, and in your report suggest that the user move it into CLAUDE.md, AGENTS.md, or a design document. Do not edit those files yourself.
    - Obsolete or done: drop it, and list it in your report.
@@ -44,7 +44,7 @@ This skill modifies no other file.
 
 6. **Report, then stop.** Tell the user:
    - The path and line count of the new handoff.
-   - If the `git status` from step 1 showed `docs/handoff/CURRENT.md` as untracked or modified: the previous version was never committed and has now been overwritten, so its original text is not in git history.
+   - If the previous `CURRENT.md` was untracked, or had uncommitted changes other than its `picked_up` line (which the pickup skill adds): that text was never committed and has now been overwritten, so it is not in git history.
    - Which items from the previous handoff were dropped.
    - Which items you suggest moving into long-term documentation.
    - The questions in section 7 that await the user's answer.
@@ -62,7 +62,7 @@ date: 2026-10-13T17:40+0800
 status: stage-complete        # stage-complete | in-progress (interrupted before the stage was done)
 branch: feat/tts-prosody-control
 base_commit: d6923be          # HEAD when the handoff was written
-worktree: clean               # clean | dirty (if dirty, list the uncommitted files in section 2)
+worktree: clean               # clean | dirty (if dirty, list the uncommitted files in section 2); ignore CURRENT.md itself
 ---
 
 # Handoff: <this stage in one sentence> → <next stage in one sentence>
@@ -95,6 +95,8 @@ Only questions the user must answer. If there are none, write "None".
 ## 8. Read first
 At most 5 files or documents (path:line), plus the commands that confirm the current state.
 ```
+
+Do not write a `picked_up` field; the pickup skill adds it, and its absence means the handoff is still waiting.
 
 ## Writing rules
 
